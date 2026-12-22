@@ -1,15 +1,16 @@
 # portfolio
 
-Static portfolio site. Eight HTML files, one stylesheet, four diagram files, no build step, no JavaScript.
+Static portfolio site. Nine HTML files, one stylesheet, four diagram files, no build step, no JavaScript.
 
 ```
-index.html            landing page: positioning, about, five case studies
+index.html            landing page: positioning, about, six case studies
 homelab.html          case study: multi-arch K3s, Ansible provisioning, Flux GitOps
 architecture.html     the four layers: infrastructure, delivery, agent runtime, work process
 agent-harness.html    case study: agent fleet, kanban dispatch, verification ladder
 media-pipeline.html   case study: render service + n8n orchestration
 deal-finder.html      case study: weekly store digest, deal store, Discord threads
 small-projects.html   four small tools in one repository
+oncall-memory.html    case study: Forge app that names who fixed it before
 404.html              not found
 styles.css            single stylesheet, paper palette
 arch/*.svg            layer diagrams (generalised: no hostnames, addresses or paths)

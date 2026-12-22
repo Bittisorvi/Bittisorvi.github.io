@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On-Call Memory · Teemu</title>
+<meta name="description" content="A Forge app for Jira that names the people who already solved this kind of problem, with the issue keys that prove it.">
+<link rel="stylesheet" href="styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teemu · platform engineering">
+<meta property="og:title" content="On-Call Memory · Teemu">
+<meta property="og:description" content="A Forge app for Jira that names the people who already solved this kind of problem, with the issue keys that prove it.">
+<meta property="og:url" content="https://bittisorvi.github.io/oncall-memory.html">
+<meta property="og:image" content="https://bittisorvi.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">TEEMU<span>·</span>KUOSMANEN</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="homelab.html">Homelab</a></li>
+        <li><a href="agent-harness.html">Agent harness</a></li>
+        <li><a href="media-pipeline.html">Media pipeline</a></li>
+        <li><a href="deal-finder.html">Deal finder</a></li>
+        <li><a href="small-projects.html">Small projects</a></li>
+        <li><a href="oncall-memory.html" aria-current="page">On-Call Memory</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="kicker">Case study · Forge app · Codegeist 2026</p>
+      <h1>Your team already fixed this. The ticket just doesn&rsquo;t say who.</h1>
+      <p class="lede">On-Call Memory is a Forge app for Jira. Open an issue and a panel names up to
+        three people who have solved this kind of problem before: the issue key, the date, what they
+        did there, and a confidence that it is the same failure mode. The same engine answers as a
+        comment on a new ticket, in the Rovo agent, and over MCP.</p>
+    </div>
+
+    <ul class="facts">
+      <li class="fact"><b>3</b> <span>kinds of receipt</span></li>
+      <li class="fact"><b>25</b> <span>resolved issues ranked per lookup</span></li>
+      <li class="fact"><b>1</b> <span>write: the radar comment</span></li>
+      <li class="fact"><b>2</b> <span>MCP tools from the same engine</span></li>
+    </ul>
+
+    <div class="diagram">
+<svg viewBox="0 0 960 260" role="img" aria-labelledby="diag-oncall-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="diag-oncall-title">An issue is ranked against recent resolved issues, judged by a small model, and turned into receipts: three people with issue keys.</title>
+  <defs>
+    <marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#46D7E8"/>
+    </marker>
+    <pattern id="grid4" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#15303F" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="260" fill="#07131E"/>
+  <rect width="960" height="260" fill="url(#grid4)"/>
+
+  <path class="ln" d="M180,86 L206,86" fill="none" stroke="#46D7E8" stroke-width="1.4" marker-end="url(#ah4)"/>
+  <path class="ln" d="M376,86 L402,86" fill="none" stroke="#46D7E8" stroke-width="1.4" marker-end="url(#ah4)"/>
+  <path class="ln" d="M572,86 L598,86" fill="none" stroke="#46D7E8" stroke-width="1.4" marker-end="url(#ah4)"/>
+  <path class="ln" d="M768,86 L794,86" fill="none" stroke="#46D7E8" stroke-width="1.4" marker-end="url(#ah4)"/>
+
+  <g class="box" data-box="issue">
+    <rect x="20" y="56" width="160" height="60" rx="6" fill="#0D2230" stroke="#46D7E8" stroke-width="1.5"/>
+    <text x="100" y="80" text-anchor="middle" fill="#E6F1F6" font-family="ui-monospace,monospace" font-size="11.5">Jira issue</text>
+    <text x="100" y="98" text-anchor="middle" fill="#9CB3BF" font-family="ui-monospace,monospace" font-size="8.5">opened, or created</text>
+  </g>
+
+  <g class="box" data-box="rank">
+    <rect x="206" y="56" width="170" height="60" rx="6" fill="#0D2230" stroke="#66D6A5" stroke-width="1.5"/>
+    <text x="291" y="80" text-anchor="middle" fill="#E6F1F6" font-family="ui-monospace,monospace" font-size="11.5">token rank</text>
+    <text x="291" y="98" text-anchor="middle" fill="#9CB3BF" font-family="ui-monospace,monospace" font-size="8.5">25 recent resolved</text>
+  </g>
+
+  <g class="box" data-box="judge">
+    <rect x="402" y="56" width="170" height="60" rx="6" fill="#0D2230" stroke="#46D7E8" stroke-width="1.5"/>
+    <text x="487" y="80" text-anchor="middle" fill="#E6F1F6" font-family="ui-monospace,monospace" font-size="11.5">LLM judge</text>
+    <text x="487" y="98" text-anchor="middle" fill="#9CB3BF" font-family="ui-monospace,monospace" font-size="8.5">top 5 · temp 0 · %</text>
+  </g>
+
+  <g class="box" data-box="receipts">
+    <rect x="598" y="56" width="170" height="60" rx="6" fill="#0D2230" stroke="#66D6A5" stroke-width="1.5"/>
+    <text x="683" y="80" text-anchor="middle" fill="#E6F1F6" font-family="ui-monospace,monospace" font-size="11.5">receipts</text>
+    <text x="683" y="98" text-anchor="middle" fill="#9CB3BF" font-family="ui-monospace,monospace" font-size="8.5">resolved · diagnosed · wrote up</text>
+  </g>
+
+  <g class="box" data-box="people">
+    <rect x="794" y="56" width="146" height="60" rx="6" fill="#0D2230" stroke="#F0C66E" stroke-width="1.5"/>
+    <text x="867" y="80" text-anchor="middle" fill="#E6F1F6" font-family="ui-monospace,monospace" font-size="11.5">3 people</text>
+    <text x="867" y="98" text-anchor="middle" fill="#9CB3BF" font-family="ui-monospace,monospace" font-size="8.5">name · key · date · %</text>
+  </g>
+
+  <text x="480" y="160" text-anchor="middle" fill="#9CB3BF" font-family="ui-monospace,monospace" font-size="10.5">one engine, three front doors: issue panel · comment on new issues · Rovo agent + two MCP tools</text>
+  <text x="480" y="188" text-anchor="middle" fill="#A9BEC9" font-family="ui-monospace,monospace" font-size="10">a name without an issue key is never printed</text>
+  <text x="480" y="216" text-anchor="middle" fill="#A9BEC9" font-family="ui-monospace,monospace" font-size="10">no match: the card says what it searched and stops</text>
+</svg>
+    </div>
+    <p class="figcap">Figure 1. How a question becomes a receipt. The judge only confirms the candidate
+      list and grades each match; when it fails, keyword ranking answers with no number.</p>
+
+    <div class="block">
+      <h3>Demo</h3>
+      <p>A 2:33 walkthrough: the panel, the draft ask, the radar comment on a new issue, the empty
+        state, the Rovo agent and the MCP tools.</p>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/x0sq5_aIQGs" title="On-Call Memory demo"
+          loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <p class="note">Video: <a href="https://youtu.be/x0sq5_aIQGs">youtu.be/x0sq5_aIQGs</a> ·
+        Codegeist entry: <a href="https://devpost.com/software/on-call-memory">devpost.com/software/on-call-memory</a></p>
+    </div>
+
+    <div class="block">
+      <h3>Why it exists</h3>
+      <p>Jira is good at finding tickets that look like yours. It is bad at telling you who fixed
+        them. You search, you get thirty-three tickets that all sound like yours; every one has an
+        owner; not one says who resolved it, or what they actually did.</p>
+      <p>Skill matrices record what people say they can do. The useful answer is what people already
+        did, and that evidence is already in Jira's history: who was the assignee when the issue was
+        resolved, who wrote the comment explaining the fix, who moved it to Done.</p>
+    </div>
+
+    <div class="block">
+      <h3>How it works</h3>
+      <ul>
+        <li><strong>Receipts first.</strong> Three kinds of evidence: <code>resolved</code> (the
+          assignee at resolution), <code>diagnosed</code> (the author of the fix comment),
+          <code>wrote up</code> (who performed the resolution transition). A name without an issue
+          key is never printed. No match means the card says what it searched and stops.</li>
+        <li><strong>Confidence, not a flat list.</strong> Token ranking pulls the 25 most recent
+          resolved issues in the project. A Forge LLM judge (<code>claude-haiku-4-5</code>,
+          temperature 0) reads the top five, decides which are the same failure mode and prints a
+          confidence per match: 95% for an exact match, 78% for a distant paraphrase. Same ticket,
+          same card, every run. When the judge fails, keyword ranking answers without a number and
+          the card still renders.</li>
+        <li><strong>Three front doors, one engine.</strong> The issue panel names people and drafts
+          the ask. A trigger on <code>avi:jira:created:issue</code> comments on a new ticket with
+          the previous fix, who to ask and the message already written. The same two actions are a
+          Rovo agent and two MCP tools (<code>who-knows</code>, <code>has-happened-before</code>),
+          so an agent outside Atlassian can ask from a terminal.</li>
+        <li><strong>One write.</strong> The radar comment is the only thing the app writes: no
+          assigns, no transitions, no edits. Scopes are <code>read:jira-work</code> and
+          <code>write:jira-work</code>, and nothing is stored.</li>
+        <li><strong>Single owner.</strong> When one person's evidence covers every matched issue,
+          the panel and the comment both say so: <code>Single owner: … holds every receipt (3 of
+          3)</code>. A bus factor turned into a finding.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>What it proved</h3>
+      <p>Ten hand-written paraphrase pairs across four failure families, plus three unrelated
+        controls, all created as real issues on a live site: the top three named the true match 10
+        times out of 10, and the three controls produced 0 false positives. The unit tests run
+        with no network, including the panel's card path against canned Jira JSON.</p>
+    </div>
+
+    <div class="block">
+      <h3>Built on Forge</h3>
+      <p>Eight module types: a Custom UI <code>jira:issuePanel</code> with a resolver, four
+        <code>function</code> handlers, two <code>action</code> entries, a <code>trigger</code> on
+        <code>avi:jira:created:issue</code>, a <code>rovo:agent</code> with a
+        <code>rovo:skill</code>, a <code>rovo:mcp</code> exposing the two actions as MCP tools, and
+        an <code>llm</code> module for the judge. Everything runs on Forge
+        (<code>nodejs24.x</code>), with no external service: reads go through
+        <code>@forge/api</code> as the user in the panel and as the app in the trigger.</p>
+      <p class="note">Source is public: <a href="https://github.com/KuosmTE/oncall-memory">github.com/KuosmTE/oncall-memory</a>.
+        Built for Codegeist 2026 (Apps for Software Teams; also entered for Best Agents and Best app
+        with Atlassian MCP).</p>
+    </div>
+
+    <div class="block">
+      <h3>Lessons learned</h3>
+      <ul>
+        <li><strong>Who fixed it is not a field.</strong> It is three kinds of evidence scattered
+          across assignees, comments and transition history, so the receipts rule came before the
+          ranking.</li>
+        <li><strong>A judge that flips is worse than none.</strong> The model gave different
+          answers between runs until it was pinned to temperature 0, and it stays optional:
+          keyword ranking still answers when it fails.</li>
+        <li><strong>Inline styles were silently blocked.</strong> Forge serves Custom UI with
+          <code>style-src 'self'</code>, so the panel rendered as a pile of unstyled text inside
+          Jira while the same file looked fine opened locally. The fix was one manifest line:
+          <code>permissions.content.styles: ["unsafe-inline"]</code>.</li>
+        <li><strong>A number the app cannot defend is worse than no number.</strong> No judge
+          means no percentage, and no match means no names.</li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-mark">
+      <img src="bittisorvi-mark.png" alt="Bittisorvi" width="44" height="44">
+      <span>Bittisorvi</span>
+    </div>
+    <div class="links">
+      <a href="https://github.com/Bittisorvi">GitHub</a>
+      <a href="https://www.linkedin.com/in/teemu-kuosmanen-785186122/">LinkedIn</a>
+    </div>
+    <p>Akaa, Finland. Static HTML, with no framework and no build step.</p>
+  </div>
+</footer>
+
+</body>
+</html>
